@@ -4,7 +4,8 @@ from datetime import date, datetime
 from typing import Any
 
 from .config import today
-from .rules import CATEGORIES, evaluation_for, policy_for
+from .domain.policies import CATEGORIES, policy_for
+from .domain.policies import evaluation_for
 from .models import Book, Loan, Reader
 
 
@@ -25,7 +26,7 @@ def book_dict(book: Book) -> dict[str, Any]:
         "category": book.category,
         "category_name": CATEGORIES.get(book.category, book.category),
         "total_copies": book.total_copies,
-        "available": book.available_copies,
+        "available_copies": book.available_copies,
     }
 
 

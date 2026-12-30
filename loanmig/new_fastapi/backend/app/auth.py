@@ -81,5 +81,5 @@ def actor_from_request(request: Request, db: Session) -> dict:
 
 
 def require_admin(actor: dict) -> None:
-    # Initial scaffold: authorization is wired later by the migration.
-    return None
+    if actor["role"] != "admin":
+        raise ApiError(403, "forbidden", "当前身份无权访问管理端")

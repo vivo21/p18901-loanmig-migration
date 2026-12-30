@@ -34,8 +34,30 @@ HOP_BY_HOP = {
 
 
 def differences(left: Any, right: Any, path: str = "$") -> list[dict]:
-    """Initial scaffold: only status parity is wired; payload diff lands later."""
-    return []
+    """Compare every JSON field, not only status or selected keys."""
+    result: list[dict] = []
+    if type(left) is not type(right):
+        result.append({"path": path, "legacy": left, "new": right})
+        return result
+    if isinstance(left, dict):
+        for key in sorted(set(left) | set(right)):
+            child = f"{path}.{key}"
+            if key not in left:
+                result.append({"path": child, "legacy": "<missing>", "new": right[key]})
+            elif key not in right:
+                result.append({"path": child, "legacy": left[key], "new": "<missing>"})
+            else:
+                result.extend(differences(left[key], right[key], child))
+        return result
+    if isinstance(left, list):
+        if len(left) != len(right):
+            result.append({"path": path, "legacy": len(left), "new": len(right)})
+        for index, (left_item, right_item) in enumerate(zip(left, right)):
+            result.extend(differences(left_item, right_item, f"{path}[{index}]"))
+        return result
+    if left != right:
+        result.append({"path": path, "legacy": left, "new": right})
+    return result
 
 
 def _safe_headers(response: httpx.Response) -> dict[str, str]:
