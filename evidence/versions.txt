@@ -1,0 +1,31 @@
+== Python / backend ==
+python 3.13.18
+fastapi 0.115.14
+uvicorn 0.35.0
+sqlalchemy 2.0.41
+pydantic 2.11.7
+httpx 0.28.1
+pytest 8.4.1
+psycopg2 2.9.10 (dt dec pq3 ext lo64)
+== Legacy ==
+python 3.13.18
+flask 2.3.3
+sqlalchemy 1.4.54
+werkzeug 2.3.7
+jinja2 3.1.4
+psycopg2 2.9.10 (dt dec pq3 ext lo64)
+== PostgreSQL ==
+PostgreSQL 17.6 on x86_64-windows, compiled by msvc-19.44.35213, 64-bit
+== Node / frontend ==
+v22.23.4
+@testing-library/dom@10.4.0
+@testing-library/react@16.1.0
+@types/react-dom@18.3.1
+@types/react@18.3.12
+@vitejs/plugin-react@4.3.4
+jsdom@25.0.1
+react-dom@18.3.1
+react@18.3.1
+typescript@5.7.2
+vite@5.4.11
+vitest@2.1.8
