@@ -6,6 +6,7 @@ Pydantic v2 + PostgreSQL 17 + React 18 + Vite 5，配 600 条黄金用例与 10 
 ## 快速开始
 
 ```bash
+python3.13 loanmig/scripts/install_offline.py
 export PGPASSWORD='<local test password>'
 export LOANMIG_LEGACY_PYTHON="$PWD/.venv-legacy/bin/python"
 export LOANMIG_NEW_PYTHON="$PWD/.venv-new/bin/python"
@@ -30,5 +31,7 @@ bash run.sh
 
 ## 验证记录
 
-参考解 32/32、第二实现 32/32；基线 13 失败 / 19 通过且六组均有失败；
+离线 wheelhouse 有 31 个 wheel，`--no-index` 安装验证通过。
+参考解 32/32、第二实现 32/32；基线在 13–14 失败 / 18–19 通过之间波动（无锁并发用例依赖调度），
+所有运行中六组均有失败；
 evade-1 4 失败、evade-2 1 失败、evade-3 1 失败。完整命令、版本与原始输出见 `EVIDENCE.md`。
