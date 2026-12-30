@@ -50,8 +50,39 @@ def create_app() -> FastAPI:
 
     @app.middleware("http")
     async def request_context(request: Request, call_next):
-        # Initial scaffold: request ids and structured request logging are wired later.
-        return await call_next(request)
+        supplied = request.headers.get("X-Request-ID", "")
+        request_id = (
+            supplied
+            if re.fullmatch(r"[A-Za-z0-9_-]{8,64}", supplied)
+            else uuid.uuid4().hex
+        )
+        request.state.request_id = request_id
+        started = time.perf_counter()
+        try:
+            response = await call_next(request)
+        except Exception:
+            logging.getLogger("loanmig").exception(
+                "unhandled request_id=%s method=%s path=%s",
+                request_id,
+                request.method,
+                request.url.path,
+            )
+            response = JSONResponse(
+                status_code=500,
+                content=error_payload("internal_error", "服务内部错误"),
+            )
+        response.headers["X-Request-ID"] = request_id
+        elapsed_ms = (time.perf_counter() - started) * 1000
+        logging.getLogger("loanmig").info(
+            "request_id=%s method=%s path=%s status=%s backend=%s elapsed_ms=%.1f",
+            request_id,
+            request.method,
+            request.url.path,
+            response.status_code,
+            response.headers.get("X-Loanmig-Backend", "local"),
+            elapsed_ms,
+        )
+        return response
 
     app.include_router(auth.router)
     app.include_router(books.router)

@@ -8,7 +8,7 @@ from .errors import ApiError
 def page_payload(items: list, total: int, page: int, page_size: int) -> dict:
     pages = (total + page_size - 1) // page_size if total else 0
     return {
-        "items": items,
+        "data": items,
         "page": page,
         "page_size": page_size,
         "total": total,

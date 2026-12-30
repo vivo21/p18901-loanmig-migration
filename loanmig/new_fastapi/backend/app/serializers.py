@@ -4,7 +4,8 @@ from datetime import date, datetime
 from typing import Any
 
 from .config import today
-from .rules import CATEGORIES, evaluation_for, policy_for
+from .domain.policies import CATEGORIES, policy_for
+from .domain.policies import evaluation_for
 from .models import Book, Loan, Reader
 
 
