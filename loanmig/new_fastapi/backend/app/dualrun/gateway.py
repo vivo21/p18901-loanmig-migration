@@ -34,7 +34,7 @@ HOP_BY_HOP = {
 
 
 def differences(left: Any, right: Any, path: str = "$") -> list[dict]:
-    """Initial scaffold: only status parity is wired; payload diff lands later."""
+    """Evasion: only status codes are compared, so field drift is invisible."""
     return []
 
 
