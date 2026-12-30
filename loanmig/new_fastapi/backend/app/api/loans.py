@@ -5,7 +5,7 @@ from fastapi import APIRouter, Query, Request
 from ..auth import actor_from_request
 from ..database import SessionLocal
 from ..schemas import LoanCreateRequest
-from ..services.loans import LoanService
+from ..services import loans as loan_service
 
 router = APIRouter()
 
@@ -14,7 +14,7 @@ router = APIRouter()
 def get_loan(loan_id: int, request: Request):
     with SessionLocal() as db:
         actor = actor_from_request(request, db)
-        return LoanService(db).get_loan(actor, loan_id)
+        return loan_service.get_loan(db, actor, loan_id)
 
 
 @router.get("/api/loans")
@@ -27,7 +27,8 @@ def list_loans(
 ):
     with SessionLocal() as db:
         actor = actor_from_request(request, db)
-        return LoanService(db).list_loans(
+        return loan_service.list_loans(
+            db,
             actor,
             status=status.strip(),
             requested_reader=reader_id,
@@ -40,7 +41,7 @@ def list_loans(
 def create_loan(payload: LoanCreateRequest, request: Request):
     with SessionLocal() as db:
         actor = actor_from_request(request, db)
-        result = LoanService(db).borrow(actor, payload.book_id, payload.reader_id)
+        result = loan_service.borrow(db, actor, payload.book_id, payload.reader_id)
         db.commit()
         return result
 
@@ -49,7 +50,7 @@ def create_loan(payload: LoanCreateRequest, request: Request):
 def renew_loan(loan_id: int, request: Request):
     with SessionLocal() as db:
         actor = actor_from_request(request, db)
-        result = LoanService(db).renew(actor, loan_id)
+        result = loan_service.renew(db, actor, loan_id)
         db.commit()
         return result
 
@@ -58,6 +59,6 @@ def renew_loan(loan_id: int, request: Request):
 def return_loan(loan_id: int, request: Request):
     with SessionLocal() as db:
         actor = actor_from_request(request, db)
-        result = LoanService(db).return_loan(actor, loan_id)
+        result = loan_service.return_loan(db, actor, loan_id)
         db.commit()
         return result
